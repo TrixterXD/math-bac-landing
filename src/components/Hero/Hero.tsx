@@ -15,8 +15,13 @@ export default function Hero({
   const [description, descriptionEnding] = messages.description.split("\n");
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-heading">
+    <section
+      className={styles.hero}
+      data-locale={locale}
+      aria-labelledby="hero-heading"
+    >
       <div className={styles.inner}>
+        <div className={styles.mobileDecoration} aria-hidden="true" />
         <div className={styles.copy}>
           <p className={styles.pill}>{messages.pill}</p>
           <h1 id="hero-heading" className={styles.heading}>
@@ -75,14 +80,7 @@ export default function Hero({
         </div>
         <div className={styles.visual}>
           <div className={styles.blob} aria-hidden="true" />
-          <Image
-            className={styles.pyramid}
-            src="/images/hero/math-pyramid.png"
-            alt=""
-            width={1448}
-            height={1086}
-            sizes="(width < 1280px) min(30vw - 10px, 144px), 144px"
-          />
+          <div className={styles.desktopDecoration} aria-hidden="true" />
           <Image
             className={styles.portrait}
             src="/images/hero/nastya-hero.png"
@@ -92,23 +90,7 @@ export default function Hero({
             sizes="(width < 1280px) min(100vw - 32px, 360px), 536px"
             preload
           />
-          <Image
-            className={styles.lessonNote}
-            src={`/images/hero/lesson-note_${locale}.png`}
-            alt=""
-            width={1448}
-            height={1086}
-            sizes="(width < 1280px) min(27vw - 9px, 128px), 192px"
-          />
         </div>
-        <Image
-          className={styles.mathNote}
-          src={`/images/hero/math-note_${locale}.png`}
-          alt=""
-          width={1448}
-          height={1086}
-          sizes="(width < 1280px) min(30vw - 10px, 202px), 280px"
-        />
       </div>
       <svg
         className={styles.boundary}

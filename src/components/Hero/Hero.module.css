@@ -176,34 +176,6 @@
   height: auto;
 }
 
-.mathNote,
-.lessonNote,
-.pyramid {
-  position: absolute;
-  max-width: none;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-}
-
-.mathNote {
-  top: var(--space-4);
-  right: -7rem;
-  width: 17.5rem;
-}
-
-.lessonNote {
-  top: 15rem;
-  right: 0;
-  width: 12rem;
-}
-
-.pyramid {
-  top: 0;
-  left: -8rem;
-  width: 9rem;
-}
-
 .boundary {
   position: absolute;
   z-index: 3;
@@ -212,6 +184,48 @@
   height: 3rem;
   fill: var(--color-surface);
   pointer-events: none;
+}
+
+.desktopDecoration,
+.mobileDecoration {
+  display: none;
+}
+
+@media (width >= 80rem) {
+  /* Scale the whole composition together, capped at its approved wide size. */
+  .hero[data-locale] .visual {
+    font-size: min(1rem, calc((100vw - 15rem) / 77));
+    width: 31.5em;
+  }
+
+  .hero[data-locale] .portrait {
+    top: -2.5em;
+    right: 7em;
+    width: 33.5em;
+  }
+
+  .hero[data-locale] .blob {
+    top: 2em;
+    right: -9em;
+    width: 43em;
+    height: 31em;
+  }
+
+  .desktopDecoration {
+    position: absolute;
+    top: -1em;
+    right: -7em;
+    display: block;
+    width: 50em;
+    height: 37.5em;
+    background:
+      url("/images/hero/hero-decoration-ru.png") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .hero[data-locale="ro"] .desktopDecoration {
+    background-image: url("/images/hero/hero-decoration-ro.png");
+  }
 }
 
 /* Stack before the wide heading and portrait compete for horizontal space. */
@@ -225,6 +239,23 @@
 
   .inner {
     padding-block: var(--space-6) var(--space-8);
+  }
+
+  .mobileDecoration {
+    position: absolute;
+    z-index: 1;
+    /* Cover heading, description and portrait rows only, excluding benefits/CTA. */
+    grid-area: 1 / 1 / 4 / 2;
+    inset: 0;
+    display: block;
+    background:
+      url("/images/hero/hero-decoration-mobile-ru.png") center / contain
+      no-repeat;
+    pointer-events: none;
+  }
+
+  .hero[data-locale="ro"] .mobileDecoration {
+    background-image: url("/images/hero/hero-decoration-mobile-ro.png");
   }
 
   /* Flatten the copy wrapper so the portrait shares the mobile grid. */
@@ -311,28 +342,5 @@
     right: 0;
     width: 100%;
     height: 100%;
-  }
-
-  /* Share the heading row, reserving its right side without fixed text offsets. */
-  .mathNote {
-    position: relative;
-    grid-area: 1 / 1;
-    align-self: start;
-    justify-self: end;
-    top: auto;
-    right: auto;
-    width: 30%;
-  }
-
-  .lessonNote {
-    top: var(--space-8);
-    right: var(--space-4);
-    width: min(27%, 8rem);
-  }
-
-  .pyramid {
-    top: var(--space-8);
-    left: 0;
-    width: min(30%, 9rem);
   }
 }
