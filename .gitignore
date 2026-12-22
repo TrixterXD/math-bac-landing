@@ -10,9 +10,6 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
 # next.js
 /.next/
 /out/
@@ -39,10 +36,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Local architecture plans
-/docs/TASK-011-RATE-LIMITING-PLAN.md
-/docs/TASK-012-LOCALIZATION-PLAN.md
-
-.contact-smoke/
-.contact-tests/
