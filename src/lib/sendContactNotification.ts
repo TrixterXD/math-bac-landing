@@ -2,6 +2,7 @@ import "server-only";
 
 import { Resend } from "resend";
 import { countries } from "../components/ContactSection/countries.data";
+import { renderContactNotificationHtml } from "./contactNotificationTemplate";
 import type { ContactValidationResult } from "./validateContactForm";
 
 type ValidatedContact = Extract<
@@ -40,8 +41,9 @@ export async function sendContactNotification(
       {
         from: "onboarding@resend.dev",
         to: [recipient],
-        subject: "Math BAC — заявка из учебного прототипа",
+        subject: "EasyMath — Solicitare nouă",
         text,
+        html: renderContactNotificationHtml(contact),
       },
       { signal: AbortSignal.timeout(15000) },
     );
